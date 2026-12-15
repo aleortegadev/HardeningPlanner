@@ -1,0 +1,107 @@
+{
+    "name": "2. Trampa Voraz (10 acciones)",
+    "description": "Escenario diseñado donde una acción rápida engaña al Voraz puro, mientras la Búsqueda Local y el Exacto encuentran el plan óptimo.",
+    "maxWindowMinutes": 60,
+    "actions": [
+        {
+            "id": "T1",
+            "name": "Ajuste rápido banners HTTP",
+            "asset": "Web-01",
+            "category": "WEB_SERVICE",
+            "severity": "MEDIUM",
+            "durationMinutes": 14,
+            "riskReduction": 28,
+            "dependencies": []
+        },
+        {
+            "id": "T2",
+            "name": "Actualizar kernel LTS",
+            "asset": "Host-A",
+            "category": "OS",
+            "severity": "HIGH",
+            "durationMinutes": 15,
+            "riskReduction": 20,
+            "dependencies": []
+        },
+        {
+            "id": "T3",
+            "name": "Aislar contenedores rootless",
+            "asset": "Host-A",
+            "category": "CONTAINER",
+            "severity": "CRITICAL",
+            "durationMinutes": 15,
+            "riskReduction": 36,
+            "dependencies": ["T2"]
+        },
+        {
+            "id": "T4",
+            "name": "Rotar claves maestras KMS",
+            "asset": "Vault",
+            "category": "AUTH",
+            "severity": "HIGH",
+            "durationMinutes": 15,
+            "riskReduction": 18,
+            "dependencies": []
+        },
+        {
+            "id": "T5",
+            "name": "Cifrar réplicas de BD",
+            "asset": "DB-Prod",
+            "category": "DATABASE",
+            "severity": "CRITICAL",
+            "durationMinutes": 15,
+            "riskReduction": 34,
+            "dependencies": ["T4"]
+        },
+        {
+            "id": "T6",
+            "name": "Reglas WAF básicas",
+            "asset": "WAF",
+            "category": "NETWORK",
+            "severity": "MEDIUM",
+            "durationMinutes": 20,
+            "riskReduction": 34,
+            "dependencies": []
+        },
+        {
+            "id": "T7",
+            "name": "Endurecer cabeceras CORS",
+            "asset": "API-GW",
+            "category": "WEB_SERVICE",
+            "severity": "LOW",
+            "durationMinutes": 10,
+            "riskReduction": 14,
+            "dependencies": []
+        },
+        {
+            "id": "T8",
+            "name": "Auditoría logs syslog",
+            "asset": "SIEM",
+            "category": "OS",
+            "severity": "LOW",
+            "durationMinutes": 12,
+            "riskReduction": 16,
+            "dependencies": []
+        },
+        {
+            "id": "T9",
+            "name": "Segmentar VLAN invitados",
+            "asset": "Switch-01",
+            "category": "NETWORK",
+            "severity": "HIGH",
+            "durationMinutes": 22,
+            "riskReduction": 37,
+            "dependencies": []
+        },
+        {
+            "id": "T10",
+            "name": "Bloquear cuentas inactivas",
+            "asset": "IAM",
+            "category": "AUTH",
+            "severity": "MEDIUM",
+            "durationMinutes": 16,
+            "riskReduction": 25,
+            "dependencies": ["T7"]
+        }
+    ]
+}

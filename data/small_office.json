@@ -1,0 +1,87 @@
+{
+    "name": "1. Oficina Pequeña (8 acciones)",
+    "description": "Infraestructura básica de pyme con dependencias claras. Ideal para seguir el Backtracking paso a paso.",
+    "maxWindowMinutes": 75,
+    "actions": [
+        {
+            "id": "A1",
+            "name": "Actualizar OpenSSL base",
+            "asset": "Linux Core",
+            "category": "OS",
+            "severity": "HIGH",
+            "durationMinutes": 20,
+            "riskReduction": 22,
+            "dependencies": []
+        },
+        {
+            "id": "A2",
+            "name": "Parchear Nginx TLS 1.3",
+            "asset": "Web Proxy",
+            "category": "WEB_SERVICE",
+            "severity": "CRITICAL",
+            "durationMinutes": 25,
+            "riskReduction": 55,
+            "dependencies": ["A1"]
+        },
+        {
+            "id": "A3",
+            "name": "Deshabilitar root SSH",
+            "asset": "Linux Core",
+            "category": "AUTH",
+            "severity": "HIGH",
+            "durationMinutes": 10,
+            "riskReduction": 28,
+            "dependencies": []
+        },
+        {
+            "id": "A4",
+            "name": "Configurar Fail2Ban SSH",
+            "asset": "Linux Core",
+            "category": "NETWORK",
+            "severity": "MEDIUM",
+            "durationMinutes": 15,
+            "riskReduction": 24,
+            "dependencies": ["A3"]
+        },
+        {
+            "id": "A5",
+            "name": "Backup y cifrado PostgreSQL",
+            "asset": "DB-01",
+            "category": "DATABASE",
+            "severity": "HIGH",
+            "durationMinutes": 25,
+            "riskReduction": 35,
+            "dependencies": []
+        },
+        {
+            "id": "A6",
+            "name": "Restringir permisos SQL",
+            "asset": "DB-01",
+            "category": "DATABASE",
+            "severity": "CRITICAL",
+            "durationMinutes": 15,
+            "riskReduction": 42,
+            "dependencies": ["A5"]
+        },
+        {
+            "id": "A7",
+            "name": "Cerrar puertos legacy SMB",
+            "asset": "Firewall",
+            "category": "NETWORK",
+            "severity": "HIGH",
+            "durationMinutes": 12,
+            "riskReduction": 30,
+            "dependencies": []
+        },
+        {
+            "id": "A8",
+            "name": "Activar MFA en panel admin",
+            "asset": "IAM",
+            "category": "AUTH",
+            "severity": "CRITICAL",
+            "durationMinutes": 18,
+            "riskReduction": 46,
+            "dependencies": ["A2"]
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "name": "3. Empresa Mediana (18 acciones)",
+    "description": "Entorno corporativo con microservicios, bases de datos y red segmentada. Demuestra el impacto de las podas en Backtracking.",
+    "maxWindowMinutes": 120,
+    "actions": [
+        { "id": "E1", "name": "Actualizar paquetes base Linux", "asset": "Cluster-OS", "category": "OS", "severity": "HIGH", "durationMinutes": 18, "riskReduction": 22, "dependencies": [] },
+        { "id": "E2", "name": "Parchear CVE crítico OpenSSL", "asset": "Cluster-OS", "category": "OS", "severity": "CRITICAL", "durationMinutes": 15, "riskReduction": 38, "dependencies": ["E1"] },
+        { "id": "E3", "name": "Renovar certificados mTLS", "asset": "API-GW", "category": "WEB_SERVICE", "severity": "HIGH", "durationMinutes": 14, "riskReduction": 34, "dependencies": ["E2"] },
+        { "id": "E4", "name": "Habilitar WAF modo bloqueo", "asset": "Edge-WAF", "category": "NETWORK", "severity": "CRITICAL", "durationMinutes": 16, "riskReduction": 42, "dependencies": ["E3"] },
+        { "id": "E5", "name": "Desactivar TLS 1.0 y 1.1", "asset": "LoadBalancer", "category": "NETWORK", "severity": "HIGH", "durationMinutes": 10, "riskReduction": 26, "dependencies": ["E2"] },
+        { "id": "E6", "name": "Snapshot y pausa controlada API", "asset": "API-Core", "category": "WEB_SERVICE", "severity": "MEDIUM", "durationMinutes": 12, "riskReduction": 12, "dependencies": [] },
+        { "id": "E7", "name": "Parchear motor PostgreSQL", "asset": "DB-Cluster", "category": "DATABASE", "severity": "CRITICAL", "durationMinutes": 22, "riskReduction": 54, "dependencies": ["E6"] },
+        { "id": "E8", "name": "Revocar privilegios PUBLIC SQL", "asset": "DB-Cluster", "category": "DATABASE", "severity": "HIGH", "durationMinutes": 10, "riskReduction": 31, "dependencies": ["E7"] },
+        { "id": "E9", "name": "Activar cifrado TDE en tablas", "asset": "DB-Cluster", "category": "DATABASE", "severity": "HIGH", "durationMinutes": 20, "riskReduction": 36, "dependencies": ["E7"] },
+        { "id": "E10", "name": "Forzar MFA en SSO corporativo", "asset": "IdP-SSO", "category": "AUTH", "severity": "CRITICAL", "durationMinutes": 15, "riskReduction": 48, "dependencies": [] },
+        { "id": "E11", "name": "Política contraseñas y bloqueo", "asset": "IdP-SSO", "category": "AUTH", "severity": "MEDIUM", "durationMinutes": 10, "riskReduction": 20, "dependencies": ["E10"] },
+        { "id": "E12", "name": "Rotar tokens CI/CD expirados", "asset": "DevOps", "category": "AUTH", "severity": "HIGH", "durationMinutes": 12, "riskReduction": 29, "dependencies": ["E10"] },
+        { "id": "E13", "name": "Actualizar runtime containerd", "asset": "K8s-Nodes", "category": "CONTAINER", "severity": "HIGH", "durationMinutes": 16, "riskReduction": 25, "dependencies": ["E1"] },
+        { "id": "E14", "name": "Aplicar PodSecurity restricted", "asset": "K8s-Nodes", "category": "CONTAINER", "severity": "CRITICAL", "durationMinutes": 14, "riskReduction": 44, "dependencies": ["E13"] },
+        { "id": "E15", "name": "Políticas NetworkPolicy cero-confianza", "asset": "K8s-Net", "category": "NETWORK", "severity": "HIGH", "durationMinutes": 18, "riskReduction": 39, "dependencies": ["E14"] },
+        { "id": "E16", "name": "Cerrar puertos Redis expuestos", "asset": "Cache-01", "category": "DATABASE", "severity": "CRITICAL", "durationMinutes": 8, "riskReduction": 35, "dependencies": [] },
+        { "id": "E17", "name": "Deshabilitar consolas debug", "asset": "App-Srv", "category": "WEB_SERVICE", "severity": "HIGH", "durationMinutes": 9, "riskReduction": 27, "dependencies": [] },
+        { "id": "E18", "name": "Activar alertas EDR tiempo real", "asset": "SIEM", "category": "OS", "severity": "MEDIUM", "durationMinutes": 14, "riskReduction": 24, "dependencies": [] }
+    ]
+}
